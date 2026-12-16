@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; img-src * data: file:; style-src 'self' 'unsafe-inline' file:; script-src 'self'">
+<title>MarkLite</title>
+<link rel="stylesheet" id="hljsLight" href="hljs-light.css">
+<link rel="stylesheet" id="hljsDark" href="hljs-dark.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="toolbar">
+  <button id="btnSidebar" title="侧边栏 (Ctrl+B)">☰</button>
+  <span class="sep"></span>
+  <button id="btnNew" title="新建 (Ctrl+N)">新建</button>
+  <button id="btnOpen" title="打开文件 (Ctrl+O)">打开</button>
+  <button id="btnFolder" title="打开文件夹 (Ctrl+Shift+O)">文件夹</button>
+  <button id="btnSave" title="保存 (Ctrl+S)">保存</button>
+  <button id="btnSaveAs" title="另存为 (Ctrl+Shift+S)">另存为</button>
+  <span class="spacer"></span>
+  <button id="btnTheme"></button>
+  <span class="sep"></span>
+  <div class="seg" id="modeSeg">
+    <button data-mode="preview" title="阅读 (Ctrl+1)">阅读</button>
+    <button data-mode="split" title="分屏 (Ctrl+2)">分屏</button>
+    <button data-mode="edit" title="编辑 (Ctrl+3)">编辑</button>
+  </div>
+</header>
+<nav id="tabbar"></nav>
+<main id="main" class="mode-preview">
+  <aside id="sidebar">
+    <div id="sideTabs"><button data-tab="outline" class="active">大纲</button><button data-tab="files">文件</button></div>
+    <div id="outlinePanel" class="panel"><div id="outline"></div></div>
+    <div id="filesPanel" class="panel hidden"><div id="sideHead"></div><div id="tree"></div></div>
+  </aside>
+  <section id="editorPane"><textarea id="editor" spellcheck="false" placeholder="在此输入 Markdown…"></textarea></section>
+  <div id="divider"></div>
+  <section id="previewPane"><article id="preview" class="markdown-body"></article></section>
+</main>
+<footer id="status"><span id="stPath">未命名</span><span class="spacer"></span><span id="stInfo"></span></footer>
+<div id="mirror"></div>
+<div id="dropMask">松开以打开文件</div>
+<script src="app.js"></script>
+</body>
+</html>
